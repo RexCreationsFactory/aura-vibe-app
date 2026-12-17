@@ -363,15 +363,18 @@
       const [themeMode, setThemeMode] = useState('day');
       const [step, setStep] = useState(0);
       const [selectedOccasion, setSelectedOccasion] = useState('travel');
+      const [currentBlueprint, setCurrentBlueprint] = useState(VIBE_PRESETS['travel']);
+      const [isSynthesizing, setIsSynthesizing] = useState(false);
+      const [activePillar, setActivePillar] = useState(0);
+      const [selectedMood, setSelectedMood] = useState('hungry');
+      const [selectedSpotIndex, setSelectedSpotIndex] = useState(0);
+      const [swimAlternate, setSwimAlternate] = useState(false);
+      const [userCity] = useState('Toronto');
       const [energyLevel, setEnergyLevel] = useState(3);
       const [spendLevel, setSpendLevel] = useState(2);
-      const [weather, setWeather] = useState('Golden Hour');
+      const [weather, setWeather] = useState('21°C & Sunny');
       const [setting, setSetting] = useState('City Center');
-      const [styleVibe, setStyleVibe] = useState('Elevated Casual');
-
-      const [currentBlueprint, setCurrentBlueprint] = useState(VIBE_PRESETS['travel']);
-      const [activePillar, setActivePillar] = useState(0);
-      const [isSynthesizing, setIsSynthesizing] = useState(false);
+      const [styleVibe, setStyleVibe] = useState('Casual / Relaxed');
       const [completedMissions, setCompletedMissions] = useState([0]);
       const [isPlayingAudio, setIsPlayingAudio] = useState(false);
       const [activeTrackIndex, setActiveTrackIndex] = useState(0);
@@ -436,7 +439,7 @@
           setCompletedMissions([0]);
           setActivePillar(0);
           setIsSynthesizing(false);
-          setStep(3);
+          setStep(4);
           if (isRemix) triggerToast('✨ Vibe Remixed!');
         }, 650);
       };
@@ -534,14 +537,14 @@
             </div>
 
             <button
-              onClick={() => setStep(step === 3 ? 0 : 3)}
+              onClick={() => setStep(step === 4 ? 0 : 4)}
               className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                 isDay
                   ? 'bg-white/60 hover:bg-white border-slate-300/80 text-slate-800'
                   : 'bg-white/10 hover:bg-white/20 border-white/20 text-white'
               }`}
             >
-              {step === 3 ? '↺ Restart Quiz Flow' : '⚡ Skip to Vibe Deck'}
+              {step === 4 ? '↺ Restart Quiz Flow' : '⚡ Skip to Vibe Deck'}
             </button>
           </div>
 
@@ -622,7 +625,7 @@
                   )}
 
                   <div className="flex-1 flex items-center gap-1.5 px-2">
-                    {[0, 1, 2, 3].map((idx) => (
+                    {[0, 1, 2, 3, 4].map((idx) => (
                       <button
                         key={idx}
                         onClick={() => setStep(idx)}
@@ -658,100 +661,53 @@
               {/* MAIN SCROLLABLE PHONE BODY */}
               <div className="relative z-10 flex-1 overflow-y-auto px-5 py-2 flex flex-col justify-between">
                 {step === 0 && (
-                  <div className="space-y-4 my-auto">
-                    <div className="space-y-1.5">
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest backdrop-blur-md border ${
-                          isDay
-                            ? 'bg-amber-500/15 border-amber-500/30 text-amber-800'
-                            : 'bg-cyan-400/15 border-cyan-400/30 text-cyan-300'
-                        }`}
-                      >
-                        <span>Step 1 of 3 • Vibe Check</span>
-                      </span>
-                      <h1 className="text-2xl font-extrabold tracking-tight leading-tight">
-                        What’s your current headspace?
+                  <div className="space-y-4 my-auto text-center">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest backdrop-blur-md border border-amber-500/30 bg-amber-500/15 text-amber-700 mx-auto">
+                      <MapPin className="w-3 h-3" />
+                      <span>GPS Auto-Detected • {userCity}</span>
+                    </div>
+
+                    <div className="space-y-1.5 text-left px-1">
+                      <h1 className="text-3xl font-black tracking-tight leading-none">
+                        HELLO REX,
                       </h1>
-                      <p className={`text-xs ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
-                        Pick one card. We’ll curate your move, outfit, poses & soundtrack.
+                      <p className="text-lg font-extrabold leading-snug">
+                        It’s 21°C & sunny in {userCity} today ☀️
+                      </p>
+                      <p className={`text-[11px] font-medium ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
+                        Your pocket Creative Director is locked in for the next 3 hours.
                       </p>
                     </div>
 
-                    <div className="space-y-2.5">
-                      {[
-                        {
-                          key: 'blue-day',
-                          emoji: '🌧️',
-                          title: 'Solo Reset (Blue Day)',
-                          sub: 'Low-pressure dopamine recovery & cozy solo sanctuary',
-                          grad: 'from-sky-400/25 to-teal-400/15',
-                          ring: 'border-sky-400'
-                        },
-                        {
-                          key: 'travel',
-                          emoji: '✈️',
-                          title: 'Main Character Travel',
-                          sub: 'Golden hour streets, rooftop views & editorial shots',
-                          grad: 'from-amber-400/30 to-rose-400/20',
-                          ring: 'border-amber-400'
-                        },
-                        {
-                          key: 'linkup',
-                          emoji: '🥂',
-                          title: 'Low-Key Linkup',
-                          sub: 'Vinyl listening bars, effortless chemistry & candids',
-                          grad: 'from-rose-400/25 to-purple-400/20',
-                          ring: 'border-rose-400'
-                        },
-                        {
-                          key: 'night-out',
-                          emoji: '⚡',
-                          title: 'Spontaneous Night Out',
-                          sub: 'High voltage, neon speakeasies & flash photography',
-                          grad: 'from-fuchsia-500/30 to-cyan-400/20',
-                          ring: 'border-fuchsia-400'
-                        }
-                      ].map((card) => {
-                        const active = selectedOccasion === card.key;
-                        return (
-                          <button
-                            key={card.key}
-                            onClick={() => handlePickOccasion(card.key)}
-                            className={`w-full text-left p-3.5 rounded-3xl backdrop-blur-xl border transition-all duration-300 flex items-center gap-3.5 cursor-pointer ${
-                              active
-                                ? `bg-gradient-to-r ${card.grad} ${card.ring} border-2 shadow-lg scale-[1.01]`
-                                : isDay
-                                ? 'bg-white/60 border-white/80 hover:bg-white/80 shadow-sm'
-                                : 'bg-white/10 border-white/15 hover:bg-white/15'
-                            }`}
-                          >
-                            <div
-                              className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-inner ${
-                                isDay ? 'bg-white/80' : 'bg-black/30'
-                              }`}
-                            >
-                              {card.emoji}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="font-extrabold text-sm flex items-center justify-between">
-                                <span>{card.title}</span>
-                                {active && (
-                                  <span className="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center">
-                                    <Check className="w-3 h-3 stroke-[3]" />
-                                  </span>
-                                )}
-                              </div>
-                              <p
-                                className={`text-[11px] leading-snug mt-0.5 line-clamp-2 ${
-                                  isDay ? 'text-slate-600' : 'text-slate-300'
-                                }`}
-                              >
-                                {card.sub}
-                              </p>
-                            </div>
-                          </button>
-                        );
-                      })}
+                    <div
+                      className={`relative h-44 rounded-3xl overflow-hidden border shadow-lg ${
+                        isDay ? 'border-white/90 bg-sky-100' : 'border-white/15 bg-slate-900'
+                      }`}
+                    >
+                      <img
+                        src="https://images.unsplash.com/photo-1517090504586-fde19ea6066f?auto=format&fit=crop&w=900&q=80"
+                        alt="Toronto Skyline"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                        <div className="text-left">
+                          <div className="text-[10px] font-bold uppercase tracking-wider opacity-80">
+                            Live Weather Match
+                          </div>
+                          <div className="text-xs font-black">Golden Hour starts at 4:48 PM</div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-black border border-white/30">
+                          21°C ☀️
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="pt-1">
+                      <p className="text-sm font-extrabold">What is your vibe today?</p>
+                      <p className={`text-[11px] mt-0.5 ${isDay ? 'text-slate-600' : 'text-slate-400'}`}>
+                        4 quick taps → complete Move, Fit, Shot & Vibe blueprint.
+                      </p>
                     </div>
                   </div>
                 )}
@@ -762,97 +718,190 @@
                       <span
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest backdrop-blur-md border ${
                           isDay
-                            ? 'bg-rose-500/15 border-rose-500/30 text-rose-800'
-                            : 'bg-fuchsia-400/15 border-fuchsia-400/30 text-fuchsia-300'
+                            ? 'bg-amber-500/15 border-amber-500/30 text-amber-800'
+                            : 'bg-cyan-400/15 border-cyan-400/30 text-cyan-300'
                         }`}
                       >
-                        <span>Step 2 of 3 • Energy & Spend</span>
+                        <span>Step 2 of 4 • Vibe Selector</span>
                       </span>
-                      <h1 className="text-2xl font-extrabold tracking-tight">
-                        How much social battery do you have?
+                      <h1 className="text-2xl font-extrabold tracking-tight leading-tight">
+                        How are you feeling right now?
                       </h1>
                       <p className={`text-xs ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
-                        No judgement—we match the activity pace to your exact fuel level.
+                        Pick a mood to unlock curated spots & outfits near you.
                       </p>
                     </div>
 
-                    <div className="space-y-2">
-                      {energyOptions.map((opt) => {
-                        const active = energyLevel === opt.level;
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {[
+                        { id: 'blue', occasion: 'blue-day', emoji: '🌧️', label: 'Feeling blue / chill', sub: 'Soft reset' },
+                        { id: 'hungry', occasion: 'linkup', emoji: '🍔', label: 'Hungry', sub: 'Best eats nearby' },
+                        { id: 'party', occasion: 'night-out', emoji: '🪩', label: 'Ready to party', sub: 'High voltage' },
+                        { id: 'explore', occasion: 'travel', emoji: '✨', label: 'Excited / Explorative', sub: 'Main character' },
+                        { id: 'cozy', occasion: 'blue-day', emoji: '☕', label: 'Cozy / Lowkey', sub: 'Slow cafe flow' },
+                        { id: 'productive', occasion: 'linkup', emoji: '💻', label: 'Productive', sub: 'Lock-in spot' }
+                      ].map((m) => {
+                        const active = selectedMood === m.id;
                         return (
                           <button
-                            key={opt.level}
-                            onClick={() => setEnergyLevel(opt.level)}
-                            className={`w-full text-left px-3.5 py-2.5 rounded-2xl backdrop-blur-xl border transition-all flex items-center justify-between cursor-pointer ${
+                            key={m.id}
+                            onClick={() => {
+                              setSelectedMood(m.id);
+                              handlePickOccasion(m.occasion);
+                            }}
+                            className={`p-3.5 rounded-3xl backdrop-blur-xl border text-center transition-all duration-200 flex flex-col items-center justify-center gap-1.5 cursor-pointer ${
                               active
                                 ? isDay
-                                  ? 'bg-gradient-to-r from-amber-400/30 to-rose-400/25 border-amber-500 border-2 shadow-md'
-                                  : 'bg-gradient-to-r from-cyan-400/25 to-fuchsia-500/25 border-cyan-400 border-2 shadow-md'
+                                  ? 'bg-gradient-to-b from-amber-400/30 to-rose-400/20 border-amber-500 border-2 shadow-lg scale-[1.02]'
+                                  : 'bg-gradient-to-b from-cyan-400/25 to-fuchsia-500/20 border-cyan-400 border-2 shadow-lg scale-[1.02]'
                                 : isDay
-                                ? 'bg-white/60 border-white/80 hover:bg-white/90'
+                                ? 'bg-white/65 border-white/80 hover:bg-white/90 shadow-sm'
                                 : 'bg-white/10 border-white/15 hover:bg-white/15'
                             }`}
                           >
-                            <div className="flex items-center gap-3">
-                              <span className="text-xl">{opt.emoji}</span>
-                              <div>
-                                <div className="text-xs font-extrabold">{opt.label}</div>
-                                <div className={`text-[10px] ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
-                                  {opt.sub}
-                                </div>
-                              </div>
+                            <span className="text-3xl">{m.emoji}</span>
+                            <div className="text-xs font-extrabold leading-tight">{m.label}</div>
+                            <div className={`text-[10px] ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
+                              {m.sub}
                             </div>
-                            {active && (
-                              <div className="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center">
-                                <Check className="w-3 h-3 stroke-[3]" />
-                              </div>
-                            )}
                           </button>
                         );
                       })}
-                    </div>
-
-                    <div className="pt-1 space-y-2">
-                      <label className="text-xs font-extrabold uppercase tracking-wider opacity-75 block">
-                        Today’s Spend Appetite
-                      </label>
-                      <div className="grid grid-cols-2 gap-2">
-                        {spendOptions.map((sp) => {
-                          const active = spendLevel === sp.level;
-                          return (
-                            <button
-                              key={sp.level}
-                              onClick={() => setSpendLevel(sp.level)}
-                              className={`p-2.5 rounded-2xl backdrop-blur-xl border text-left transition-all cursor-pointer ${
-                                active
-                                  ? isDay
-                                    ? 'bg-amber-500 text-white border-amber-600 shadow-md'
-                                    : 'bg-cyan-400 text-slate-950 border-cyan-300 shadow-md'
-                                  : isDay
-                                  ? 'bg-white/60 border-white/80 text-slate-800'
-                                  : 'bg-white/10 border-white/15 text-white'
-                              }`}
-                            >
-                              <div className="flex items-center justify-between">
-                                <span className="text-xs font-black">{sp.tag}</span>
-                                <span className="text-[11px] font-bold">{sp.label}</span>
-                              </div>
-                              <div
-                                className={`text-[10px] truncate mt-0.5 ${
-                                  active ? 'opacity-90' : isDay ? 'text-slate-500' : 'text-slate-400'
-                                }`}
-                              >
-                                {sp.sub}
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
                     </div>
                   </div>
                 )}
 
                 {step === 2 && (
+                  <div className="space-y-3.5 my-auto">
+                    <div className="space-y-1">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest backdrop-blur-md border ${
+                          isDay
+                            ? 'bg-rose-500/15 border-rose-500/30 text-rose-800'
+                            : 'bg-fuchsia-400/15 border-fuchsia-400/30 text-fuchsia-300'
+                        }`}
+                      >
+                        <span>Step 3 of 4 • Vibe Spots</span>
+                      </span>
+                      <h1 className="text-2xl font-extrabold tracking-tight flex items-center gap-1.5">
+                        <span>{selectedMood === 'hungry' ? 'Hungry' : 'Vibing'} in {userCity}?</span>
+                        <MapPin className="w-5 h-5 text-rose-500" />
+                      </h1>
+                      <p className={`text-xs ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
+                        Spots near you matching your vibe:
+                      </p>
+                    </div>
+
+                    <div className="relative h-28 rounded-3xl overflow-hidden border border-white/40 shadow-inner bg-gradient-to-br from-sky-200/70 via-emerald-100/60 to-amber-100/60">
+                      <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(#0f172a 1px, transparent 1px)', backgroundSize: '16px 16px' }} />
+                      <div className="absolute top-6 left-12 flex flex-col items-center animate-bounce">
+                        <span className="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-black shadow">0.4 km</span>
+                        <MapPin className="w-5 h-5 text-rose-500 fill-rose-500/20" />
+                      </div>
+                      <div className="absolute bottom-5 right-14 flex flex-col items-center">
+                        <span className="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-black shadow">1.2 km</span>
+                        <MapPin className="w-5 h-5 text-amber-600 fill-amber-500/20" />
+                      </div>
+                      <div className="absolute top-4 right-1/3">
+                        <MapPin className="w-4 h-4 text-slate-600" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      {(swimAlternate
+                        ? [
+                            {
+                              name: 'Lavelle Rooftop Pool',
+                              dist: '1.1 km',
+                              rating: '4.7',
+                              desc: 'Skyline pool deck & chilled spritz',
+                              img: 'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=300&q=80'
+                            },
+                            {
+                              name: 'Cabana Waterfront',
+                              dist: '2.4 km',
+                              rating: '4.6',
+                              desc: 'Open-air cabanas & lake breeze',
+                              img: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=300&q=80'
+                            }
+                          ]
+                        : [
+                            {
+                              name: 'The Daily Feast',
+                              dist: '0.4 km',
+                              rating: '4.8',
+                              desc: 'Pasta & Cozy eats • Warm lighting',
+                              img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=300&q=80'
+                            },
+                            {
+                              name: 'Bistro 42',
+                              dist: '1.2 km',
+                              rating: '4.6',
+                              desc: 'Brunch, patio seating & golden hour',
+                              img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=300&q=80'
+                            }
+                          ]
+                      ).map((spot, idx) => {
+                        const active = selectedSpotIndex === idx;
+                        return (
+                          <button
+                            key={spot.name}
+                            onClick={() => setSelectedSpotIndex(idx)}
+                            className={`w-full text-left p-2.5 rounded-3xl backdrop-blur-xl border flex items-center gap-3 transition-all cursor-pointer ${
+                              active
+                                ? isDay
+                                  ? 'bg-white border-amber-500 border-2 shadow-md'
+                                  : 'bg-white/15 border-cyan-400 border-2 shadow-md'
+                                : isDay
+                                ? 'bg-white/60 border-white/80'
+                                : 'bg-white/5 border-white/15'
+                            }`}
+                          >
+                            <img
+                              src={spot.img}
+                              alt={spot.name}
+                              className="w-16 h-16 rounded-2xl object-cover shrink-0"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-sm font-black truncate">{spot.name}</span>
+                                <span className="text-[10px] font-bold opacity-70 shrink-0">{spot.dist}</span>
+                              </div>
+                              <div className="text-[11px] text-amber-500 font-bold">
+                                ★★★★★ <span className="opacity-70 text-current">{spot.rating}</span>
+                              </div>
+                              <p className={`text-[11px] truncate ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
+                                {spot.desc}
+                              </p>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      onClick={() => setSwimAlternate(!swimAlternate)}
+                      className={`w-full px-4 py-2.5 rounded-2xl border flex items-center justify-between text-xs font-bold transition-all cursor-pointer ${
+                        swimAlternate
+                          ? 'bg-sky-500/20 border-sky-400 text-sky-600'
+                          : isDay
+                          ? 'bg-white/60 border-white/80 text-slate-700'
+                          : 'bg-white/10 border-white/15 text-slate-200'
+                      }`}
+                    >
+                      <span>Alternate: Swim spots? 🏊</span>
+                      <div
+                        className={`w-9 h-5 rounded-full p-0.5 transition-colors flex items-center ${
+                          swimAlternate ? 'bg-sky-500 justify-end' : 'bg-slate-300 justify-start'
+                        }`}
+                      >
+                        <div className="w-4 h-4 rounded-full bg-white shadow" />
+                      </div>
+                    </button>
+                  </div>
+                )}
+
+                {step === 3 && (
                   <div className="space-y-4 my-auto">
                     <div className="space-y-1">
                       <span
@@ -862,127 +911,66 @@
                             : 'bg-amber-400/15 border-amber-400/30 text-amber-300'
                         }`}
                       >
-                        <span>Step 3 of 3 • Scene & Fit</span>
+                        <span>Step 4 of 4 • Fit Check</span>
                       </span>
-                      <h1 className="text-2xl font-extrabold tracking-tight">
-                        Set the backdrop & wardrobe vibe
+                      <h1 className="text-2xl font-extrabold tracking-tight leading-tight">
+                        What are you throwing on? 🧥✨
                       </h1>
                       <p className={`text-xs ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
-                        We use lighting physics to match your outfit palette to the weather.
+                        Select your vibe style for the day:
                       </p>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider opacity-75">
-                        1. Sky & Lighting
-                      </span>
-                      <div className="grid grid-cols-2 gap-2">
-                        {[
-                          { label: 'Golden Hour', emoji: '🌅' },
-                          { label: 'Rainy & Cozy', emoji: '🌧️' },
-                          { label: 'Soft Overcast', emoji: '☁️' },
-                          { label: 'Crisp Night', emoji: '🌙' }
-                        ].map((w) => {
-                          const active = weather === w.label;
-                          return (
-                            <button
-                              key={w.label}
-                              onClick={() => setWeather(w.label)}
-                              className={`p-3 rounded-2xl backdrop-blur-xl border flex items-center gap-2.5 text-xs font-bold transition-all cursor-pointer ${
-                                active
-                                  ? isDay
-                                    ? 'bg-gradient-to-r from-amber-400/35 to-rose-400/30 border-amber-500 border-2 shadow'
-                                    : 'bg-gradient-to-r from-cyan-400/30 to-fuchsia-400/25 border-cyan-400 border-2 shadow'
-                                  : isDay
-                                  ? 'bg-white/60 border-white/80'
-                                  : 'bg-white/10 border-white/15'
-                              }`}
-                            >
-                              <span className="text-lg">{w.emoji}</span>
-                              <span>{w.label}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {[
+                        { icon: '🧥', label: 'Layer', bg: 'from-amber-100 to-orange-100' },
+                        { icon: '👕', label: 'Base Tee', bg: 'from-slate-100 to-sky-100' },
+                        { icon: '🕶️', label: 'Shades', bg: 'from-rose-100 to-purple-100' },
+                        { icon: '👟', label: 'Kicks', bg: 'from-emerald-100 to-teal-100' },
+                        { icon: '👖', label: 'Bottoms', bg: 'from-indigo-100 to-blue-100' },
+                        { icon: '🧦', label: 'Accents', bg: 'from-amber-100 to-rose-100' }
+                      ].map((it) => (
+                        <div
+                          key={it.label}
+                          className={`h-20 rounded-2xl bg-gradient-to-br ${it.bg} border border-white/80 shadow-sm flex flex-col items-center justify-center text-slate-900`}
+                        >
+                          <span className="text-2xl">{it.icon}</span>
+                          <span className="text-[10px] font-extrabold mt-0.5">{it.label}</span>
+                        </div>
+                      ))}
                     </div>
 
-                    <div className="space-y-1.5">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider opacity-75">
-                        2. Surroundings
-                      </span>
-                      <div className="grid grid-cols-3 gap-2">
-                        {[
-                          { label: 'City Center', emoji: '🏙️' },
-                          { label: 'Coastal', emoji: '🌊' },
-                          { label: 'Quiet Hood', emoji: '🌿' }
-                        ].map((s) => {
-                          const active = setting === s.label;
-                          return (
-                            <button
-                              key={s.label}
-                              onClick={() => setSetting(s.label)}
-                              className={`p-2.5 rounded-2xl backdrop-blur-xl border text-center transition-all cursor-pointer ${
-                                active
-                                  ? isDay
-                                    ? 'bg-slate-900 text-white border-slate-900 shadow'
-                                    : 'bg-white text-slate-950 border-white shadow'
-                                  : isDay
-                                  ? 'bg-white/60 border-white/80'
-                                  : 'bg-white/10 border-white/15'
-                              }`}
-                            >
-                              <div className="text-base">{s.emoji}</div>
-                              <div className="text-[11px] font-bold mt-0.5">{s.label}</div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider opacity-75">
-                        3. Closet Rotation
-                      </span>
-                      <div className="space-y-2">
-                        {[
-                          { label: 'Elevated Casual', emoji: '✨', desc: 'Linen layers, tailored trousers & loafers' },
-                          { label: 'Cozy Editorial', emoji: '🧶', desc: 'Waffle knits, wide-leg wool & vintage runners' },
-                          { label: 'Street Minimal', emoji: '🖤', desc: 'Boxy jacket, selvedge denim & silver hardware' }
-                        ].map((st) => {
-                          const active = styleVibe === st.label;
-                          return (
-                            <button
-                              key={st.label}
-                              onClick={() => setStyleVibe(st.label)}
-                              className={`w-full p-3 rounded-2xl backdrop-blur-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
-                                active
-                                  ? isDay
-                                    ? 'bg-gradient-to-r from-amber-400/35 to-rose-400/25 border-amber-500 border-2'
-                                    : 'bg-gradient-to-r from-cyan-400/25 to-fuchsia-400/25 border-cyan-400 border-2'
-                                  : isDay
-                                  ? 'bg-white/60 border-white/80'
-                                  : 'bg-white/10 border-white/15'
-                              }`}
-                            >
-                              <div className="flex items-center gap-2.5">
-                                <span className="text-lg">{st.emoji}</span>
-                                <div>
-                                  <div className="text-xs font-extrabold">{st.label}</div>
-                                  <div className={`text-[10px] ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
-                                    {st.desc}
-                                  </div>
-                                </div>
-                              </div>
-                              {active && <Check className="w-4 h-4 text-amber-500" />}
-                            </button>
-                          );
-                        })}
-                      </div>
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      {[
+                        'Casual / Relaxed',
+                        'Dressed Up / Chic',
+                        'Edgy / Streetwear',
+                        'Swim / Sporty'
+                      ].map((st) => {
+                        const active = styleVibe === st;
+                        return (
+                          <button
+                            key={st}
+                            onClick={() => setStyleVibe(st)}
+                            className={`py-3 px-3 rounded-2xl backdrop-blur-xl border text-xs font-extrabold transition-all cursor-pointer ${
+                              active
+                                ? isDay
+                                  ? 'bg-gradient-to-r from-amber-500 to-rose-500 text-white border-transparent shadow-md'
+                                  : 'bg-gradient-to-r from-cyan-400 to-fuchsia-400 text-slate-950 border-transparent shadow-md'
+                                : isDay
+                                ? 'bg-white/70 border-white/90 text-slate-800 hover:bg-white'
+                                : 'bg-white/10 border-white/15 text-white hover:bg-white/15'
+                            }`}
+                          >
+                            {st}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
 
-                {step === 3 && (
+                {step === 4 && (
                   <div className="space-y-3 flex-1 flex flex-col justify-between">
                     <div className="relative h-36 rounded-3xl overflow-hidden shadow-lg border border-white/30 shrink-0">
                       <img
@@ -1337,21 +1325,49 @@
 
               {/* BOTTOM PHONE ACTION BAR */}
               <div className="relative z-20 px-5 pt-2 pb-5">
-                {step < 2 && (
+                {step === 0 && (
                   <button
-                    onClick={() => setStep(step + 1)}
+                    onClick={() => setStep(1)}
                     className={`w-full py-3.5 rounded-full font-extrabold text-sm shadow-xl flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-95 cursor-pointer ${
                       isDay
                         ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white shadow-rose-500/25'
                         : 'bg-gradient-to-r from-cyan-400 via-sky-400 to-fuchsia-400 text-slate-950 shadow-cyan-500/25'
                     }`}
                   >
-                    <span>Continue</span>
+                    <span>Start My Vibe Check</span>
+                    <ChevronRight className="w-4 h-4 stroke-[3]" />
+                  </button>
+                )}
+
+                {step === 1 && (
+                  <button
+                    onClick={() => setStep(2)}
+                    className={`w-full py-3.5 rounded-full font-extrabold text-sm shadow-xl flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-95 cursor-pointer ${
+                      isDay
+                        ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white shadow-rose-500/25'
+                        : 'bg-gradient-to-r from-cyan-400 via-sky-400 to-fuchsia-400 text-slate-950 shadow-cyan-500/25'
+                    }`}
+                  >
+                    <span>Next: Let’s find your spots</span>
                     <ChevronRight className="w-4 h-4 stroke-[3]" />
                   </button>
                 )}
 
                 {step === 2 && (
+                  <button
+                    onClick={() => setStep(3)}
+                    className={`w-full py-3.5 rounded-full font-extrabold text-sm shadow-xl flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-95 cursor-pointer ${
+                      isDay
+                        ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white shadow-rose-500/25'
+                        : 'bg-gradient-to-r from-cyan-400 via-sky-400 to-fuchsia-400 text-slate-950 shadow-cyan-500/25'
+                    }`}
+                  >
+                    <span>Next: Outfit styling</span>
+                    <ChevronRight className="w-4 h-4 stroke-[3]" />
+                  </button>
+                )}
+
+                {step === 3 && (
                   <button
                     onClick={() => handleLaunchBlueprint(false)}
                     disabled={isSynthesizing}
@@ -1364,18 +1380,18 @@
                     {isSynthesizing ? (
                       <>
                         <RefreshCw className="w-4 h-4 animate-spin" />
-                        <span>Curating Your Vibe...</span>
+                        <span>Compiling Blueprint...</span>
                       </>
                     ) : (
                       <>
                         <Sparkles className="w-4 h-4" />
-                        <span>Reveal My Vibe Blueprint</span>
+                        <span>GENERATE MY VIBE BLUEPRINT</span>
                       </>
                     )}
                   </button>
                 )}
 
-                {step === 3 && (
+                {step === 4 && (
                   <div className="flex items-center justify-between gap-2">
                     <button
                       onClick={() => setStep(0)}
@@ -1573,7 +1589,7 @@
                           key={idx}
                           onClick={() => {
                             setCurrentBlueprint(vibe);
-                            setStep(3);
+                            setStep(4);
                             setVaultOpen(false);
                           }}
                           className={`p-3.5 rounded-3xl border cursor-pointer transition-all ${
